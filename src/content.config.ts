@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
@@ -37,7 +38,9 @@ const highlight = z.strictObject({
  * instead of shipping half-finished.
  */
 const projects = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: PROJECTS_DIR }),
+  // A file URL, not a path string: Astro reads a string as a web address, and a Windows path
+  // (D:\...) then looks like it starts with the scheme "d:".
+  loader: glob({ pattern: '*.yaml', base: pathToFileURL(PROJECTS_DIR) }),
   schema: z.strictObject({
     title: text,
     /** One-line angle shown under the title. */

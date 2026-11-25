@@ -6,7 +6,8 @@ import sitemap from '@astrojs/sitemap';
 import { CONTENT_DIR } from './src/content-files/load.ts';
 import { site } from './src/config/site.ts';
 
-const contentDir = `${CONTENT_DIR}/`;
+// The dev server reports changed files with forward slashes, even on Windows.
+const contentDir = `${CONTENT_DIR.replaceAll('\\', '/')}/`;
 
 // A build of some other content folder (the tests build practice sites) keeps its own cache,
 // so nothing from it can leak into a build of the real content.
