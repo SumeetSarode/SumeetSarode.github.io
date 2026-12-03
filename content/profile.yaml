@@ -43,10 +43,10 @@ metaDescription: >-
 
 hero:
   role: Principal Data Scientist · Walmart
-  setup: Smart AI is easy.
-  highlight: Trustworthy
+  setup: Smart AI is everywhere.
+  highlight: Responsible
   rest: AI is my job.
-  intro: I build agents that **reason**, with guardrails that **hold**.
+  intro: '**Predictive ML** and **governed multi-agent AI**, running across all retail locations in the U.S.'
 
 signature:
   headline: A multi-agent platform that turns process knowledge into safe, governed action.

@@ -11,7 +11,7 @@ const count = skillLayers.length;
   focus on now) is the narrowest and brightest; layers widen toward the base, like a pyramid.
 -->
 <div class="stack">
-  <ol class="layers" aria-label="Capabilities, from today's focus down to the foundations">
+  <ol class="layers" aria-label="Expertise, from today's focus down to the foundations">
     {skillLayers.map((layer, index) => (
       <li class="layer" style={`--inset: ${count - 1 - index}; --glow: ${count - index}`}>
         <div class="layer-head">

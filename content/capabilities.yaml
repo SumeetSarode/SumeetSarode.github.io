@@ -20,12 +20,13 @@ layers:
   - name: LLM reliability
     icon: shield-check
     summary: >-
-      Model routing, evaluation, guardrails, and human review, so unchecked model output
-      never triggers an operational action.
+      Model routing, evaluation, guardrails, an ontology that defines agent behavior, and human
+      review, so unchecked model output never triggers an operational action.
     skills:
       - Multi-Provider Model Routing
       - LLM Evaluation
       - Guardrails
+      - Ontology (agent behavior system)
       - Human-in-the-Loop Validation
 
   - name: GenAI and agentic AI
@@ -36,6 +37,7 @@ layers:
     skills:
       - Multi-Agent Systems
       - LLM Agents
+      - Gemini Enterprise
       - RAG
       - GraphRAG
       - Knowledge Graphs
@@ -64,7 +66,8 @@ layers:
   - name: Machine learning
     icon: brain-circuit
     summary: >-
-      Prioritization, confidence-scoring, anomaly-detection, and forecasting models.
+      Conventional data and AI: prioritization, confidence-scoring, anomaly-detection, and
+      forecasting models.
     skills:
       - TensorFlow
       - PyTorch

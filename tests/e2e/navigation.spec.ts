@@ -115,10 +115,10 @@ test.describe('the opening screen on a laptop', () => {
 
   test('says the chosen headline', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1')).toContainText('Smart AI is easy.');
-    await expect(page.locator('h1')).toContainText('Trustworthy AI is my job.');
+    await expect(page.locator('h1')).toContainText('Smart AI is everywhere.');
+    await expect(page.locator('h1')).toContainText('Responsible AI is my job.');
     await expect(page.locator('.hero')).toContainText(
-      'I build agents that reason, with guardrails that hold.',
+      'Predictive ML and governed multi-agent AI, running across all retail locations in the U.S.',
     );
   });
 
@@ -156,7 +156,7 @@ test('the impact numbers live on the Experience page, and are the verified ones'
   await expect(page.getByRole('list', { name: 'Impact highlights' }).locator('strong')).toHaveText([
     '~$100M',
     '~$16M',
-    'Nationwide',
+    'Enterprise level',
     '5+ years',
   ]);
 });

@@ -60,7 +60,7 @@ one file per section, and each starts with a short guide that lists every field.
 | Your name, title, email, links, the home-page headline and intro, "Signature work"   | `content/profile.yaml`         |
 | Each page's title and intro line, home-page tile text, the closing "Let's talk" band | `content/pages.yaml`           |
 | Jobs, bullet points, earlier roles, and the impact numbers                           | `content/experience.yaml`      |
-| Capabilities: the stack's layers (top = today's focus) and the "Runs on" base        | `content/capabilities.yaml`    |
+| Expertise: the stack's layers (top = today's focus) and the "Runs on" base           | `content/capabilities.yaml`    |
 | Degrees                                                                              | `content/education.yaml`       |
 | Certifications                                                                       | `content/certifications.yaml`  |
 | Research papers                                                                      | `content/research.yaml`        |
