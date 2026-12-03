@@ -10,6 +10,13 @@ const root = process.cwd();
 /** content/, or the folder in PORTFOLIO_CONTENT (the tests build practice sites that way). */
 export const CONTENT_DIR = resolve(process.env['PORTFOLIO_CONTENT'] ?? join(root, 'content'));
 
+/**
+ * Where builds are staged before they are shown. Inside the project on purpose: Astro moves files
+ * with a plain rename, which Windows refuses between drives, and the system's temporary folder is
+ * often on another drive. git ignores node_modules, so nothing here is ever committed.
+ */
+export const BUILD_SCRATCH_DIR = join(root, 'node_modules', '.cache', 'portfolio');
+
 /** Case studies, one file each. */
 export const PROJECTS_DIR = join(CONTENT_DIR, 'projects');
 

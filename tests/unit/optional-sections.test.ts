@@ -6,10 +6,19 @@
  * another temporary folder, so the real content and the real dist/ are never touched.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
+import { BUILD_SCRATCH_DIR } from '../../src/content-files/paths.mjs';
 
 const ASTRO = join(process.cwd(), 'node_modules', 'astro', 'bin', 'astro.mjs');
 const BUILD_TIMEOUT = 120_000;
@@ -24,7 +33,9 @@ function practiceContent(change: (folder: string) => void): string {
 }
 
 function build(content: string) {
-  const out = mkdtempSync(join(tmpdir(), 'portfolio-dist-'));
+  // Inside the project, not the system temp folder: Windows can't move files between drives.
+  mkdirSync(BUILD_SCRATCH_DIR, { recursive: true });
+  const out = mkdtempSync(join(BUILD_SCRATCH_DIR, 'dist-'));
   made.push(out);
   const result = spawnSync(process.execPath, [ASTRO, 'build', '--outDir', out], {
     env: { ...process.env, PORTFOLIO_CONTENT: content },

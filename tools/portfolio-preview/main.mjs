@@ -5,10 +5,10 @@
  * It builds the site, shows it in the browser with a status bar, rebuilds whenever content
  * changes, and stops by itself when the browser tab is closed (same rules as Photo Studio).
  */
-import { mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
+  BUILD_SCRATCH_DIR,
   CONTENT_DIR,
   LINKEDIN_INPUT_DIR,
   RESUME_INPUT_DIR,
@@ -26,7 +26,8 @@ const root = process.cwd();
 const port = Number(process.env['PREVIEW_PORT'] ?? DEFAULT_PORT);
 const url = `http://127.0.0.1:${port}${PREVIEW_PATH}`;
 
-const workRoot = await mkdtemp(join(tmpdir(), 'portfolio-preview-'));
+await mkdir(BUILD_SCRATCH_DIR, { recursive: true });
+const workRoot = await mkdtemp(join(BUILD_SCRATCH_DIR, 'preview-'));
 let server;
 const builder = createBuilder({
   root,
