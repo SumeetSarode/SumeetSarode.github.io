@@ -115,7 +115,7 @@ test.describe('the opening screen on a laptop', () => {
 
   test('says the chosen headline', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1')).toContainText('Smart AI is everywhere.');
+    await expect(page.locator('h1')).toContainText('Smart AI is easy.');
     await expect(page.locator('h1')).toContainText('Responsible AI is my job.');
     await expect(page.locator('.hero')).toContainText(
       'Predictive ML and governed multi-agent AI, running across all retail locations in the U.S.',
